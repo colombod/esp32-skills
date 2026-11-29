@@ -1,6 +1,6 @@
 ---
 name: waveshare-esp32-s3-touch-amoled-1-8-v2
-description: Design, bring up and debug firmware for the Waveshare ESP32-S3-Touch-AMOLED-1.8 V2 (CO5300 and CST820). Use for display, audio, input, power, Wi-Fi, verified USB updates, and pre-implementation Lean resource bounds on this board.
+description: Design, bring up and debug firmware for the Waveshare ESP32-S3-Touch-AMOLED-1.8 V2 (CO5300 and CST820). Use for board bring-up, streaming voice and bounded buffers, BOOT/PWR input, phone or Web Serial provisioning, backup-first web installers, firmware updates and Lean resource proofs on this board.
 ---
 
 # Waveshare ESP32-S3 Touch AMOLED 1.8 V2
@@ -11,7 +11,10 @@ Start with the user-visible result. For “keep touch responsive while audio str
 
 | Working on | Open first | Result to obtain |
 | --- | --- | --- |
-| Display, mic/speaker, buttons, power or Wi-Fi | [Board and bring-up](references/board.md) | A revision-matched baseline and the smallest physical observation that answers the question |
+| Display, peripheral bring-up or Wi-Fi | [Board and bring-up](references/board.md) | A revision-matched baseline and the smallest physical observation that answers the question |
+| AI voice streaming, silence, delayed replies or network stalls | [Streaming audio](references/voice.md) | Separate capture, transmission and playback, then measure latency and memory at peak load |
+| Assigning BOOT/PWR shortcuts or reporting power | [Button and power behavior](references/buttons.md) | Preserve hardware recovery and prevent accidental actions during startup or a save |
+| Building a web installer, updating a configured device, or designing phone and USB settings | [Installer and configuration design](references/setup.md) | A tested update path and one settings contract for both surfaces |
 | Buffering, timing policy, UI state or memory fit | [Model before coding](references/verification.md) | An executable Lean invariant, implementation agreement and a budget split by memory capability |
 | Browser backup, blank screen after reset, several USB devices or preserving settings | [USB diagnosis and release](references/usb.md) | Identify the correct board, locate the first failing boundary, and verify the installed result |
 
