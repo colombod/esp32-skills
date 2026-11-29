@@ -38,6 +38,14 @@ jq -nc --arg m "${MODEL:?Set MODEL to an installed local model name}" \
 
 A stream that ends without `[complete]` is incomplete even if the HTTP status was 200. Ollama emits newline-delimited JSON. Decode complete records across arbitrary network reads. A different runtime may use server-sent events and a different completion marker. Use the selected runtime's protocol at the gateway. [Ollama streaming format](https://docs.ollama.com/api/streaming)
 
+## If tunnel startup competes with audio or display RAM
+
+Record the physical board’s free internal heap, largest internal block, PSRAM and audio/UI state when the startup check fails. Follow the pinned allocator to find which objects actually occupy internal memory. On a portrait LVGL display, for example, the port may reserve a second RGB565 strip for software rotation. Calculate its payload as width × strip height × bytes per pixel. Check whether portrait flushes read it and whether it ever needs DMA before changing placement. Preserve the active draw strip and codec buffers.
+
+Use Lean to compare the measured shortfall with the bytes a proposed move can reclaim. Include allocator fallback, other concurrent allocations and the contiguous-block requirement. Cross-check boundary decisions against the compiled C guard. Keep the original threshold and measure again after boot. A proof of the budget bounds does not establish actual placement, peak RAM during TLS or audio quality.
+
+If the margin is too small, put the overlay on a gateway. One option is a stable public HTTPS/WSS endpoint forwarded by an outbound tunnel to an authenticated home adapter. Another is a hosted relay with a narrowly scoped Tailscale identity and a single private upstream. In both cases the device verifies the public certificate, sends its credential only to its configured origin, and preserves reply retrieval after mic-off. Keep private services behind the adapter, review what the TLS terminator can see, and qualify proxy timeouts, backpressure and reconnects with a provider-free duplex fixture. [ngrok WebSockets](https://ngrok.com/docs/using-ngrok-with/websockets) · [Tailscale container networking](https://tailscale.com/docs/concepts/userspace-networking)
+
 ## Keep an accepted turn alive across a disconnect
 
 A minimal gateway contract is `PUT /turns/{id}` to submit and `GET /turns/{id}` to read state or the final answer. These are application endpoints you implement. Generate the ID before sending. Scope it to the device identity. A second submission with the same ID and payload returns the existing turn. Reject conflicting payloads for that ID. Retain the result for the reconnect window promised by the app. If a connection drops after submission, query that ID before creating another turn.
