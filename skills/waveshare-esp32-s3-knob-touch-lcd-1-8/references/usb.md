@@ -3,10 +3,11 @@
 ## Select the physical board
 
 1. Use a data-capable USB cable. Keep the dial powered during identification. The two orientations at the **dial end** route to different processors. Both can power the display. A generic serial label, an illuminated screen or the USB VID/PID identifies neither the physical unit nor its firmware.
-2. Inventory ports, unplug just the intended dial at the computer, record the disappearance, and reconnect to that same socket with the dial-end orientation unchanged. Other devices should stay present. A reconnected port can receive a different path or Web Serial object. If multiple devices changed, repeat the observation. This command from pySerial lists ports on macOS, Linux and Windows without opening any port.
+2. Inventory ports, unplug just the intended dial at the computer, record the disappearance, and reconnect to that same socket with the dial-end orientation unchanged. Other devices should stay present. A reconnected port can receive a different path or Web Serial object. If multiple devices changed, repeat the observation. On a stock Mac, run the first command before and after unplugging. The second command gives descriptors on systems with Python 3 and pySerial installed (on Windows use the Python launcher available on your machine). Both enumerate ports without opening them.
 
    ```sh
-   python -m serial.tools.list_ports -v
+   ls /dev/cu.*
+   python3 -m serial.tools.list_ports -v
    ```
 
    On macOS the native side commonly appears as `/dev/cu.usbmodem…`. `system_profiler SPUSBDataType` gives the topology. On Linux a stable `/dev/serial/by-id/` entry may help. On Windows use the observed COM port. The S3 native USB Serial/JTAG pair seen here was `303a:1001`. Many Espressif boards share it.
