@@ -46,6 +46,10 @@ Close upstream audio on silence and keep waiting for the accepted turn independe
 
 ## Qualify away from home
 
+Before starting a model turn, read the associated SSID and IP status from the board. A scan result establishes visibility only. On the gateway host, check the listener for the **gateway’s configured port** (on Linux, for example, `ss -ltn 'sport = :9443'`). A host can serve the model on its Tailscale address while its voice gateway listens only on the LAN address. Check the intended private binding or reverse proxy before investigating radio or tunnel failures.
+
+Try a provider-free request from an existing tailnet client to the gateway FQDN and port with normal TLS verification, then repeat from the ESP32 over the hotspot. A verified HTTP authentication rejection establishes that the device reached the service. Record authenticated application behavior separately.
+
 - **Cold model:** Send one turn from a cellular-backed hotspot with home Wi-Fi unavailable to the board. Record acceptance time, time to first visible output and completion. Check that touch remains responsive and the microphone closes on schedule.
 - **Lost reply:** Disconnect the hotspot after acceptance, reconnect, and retrieve the same turn. Count model invocations and presentations of the final answer. Both should be one for this test.
 - **Home host asleep or unavailable:** The board should show that it cannot reach the service and remain usable locally. After the host wakes, check recovery without re-enrolling the device.
