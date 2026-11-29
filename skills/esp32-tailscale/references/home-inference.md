@@ -1,0 +1,52 @@
+# Use a home-hosted model from a roaming ESP32
+
+A handheld on a phone hotspot should be able to send a short prompt, show that the home computer accepted it, and display the answer even if loading the model takes longer than the microphone session. Keep the model, conversation history and any speech models on the home computer. Budget the ESP32 for input, a bounded stream and the UI.
+
+## Choose the path that travels with the user
+
+| What travels | Request path |
+| --- | --- |
+| ESP32 with its own tailnet identity | ESP32 → hotspot internet → tailnet → home application gateway → model on loopback |
+| ESP32 plus an application on a phone or travel computer | ESP32 → reachable local endpoint on the companion → companion's tailnet connection → home application gateway → model |
+
+A phone providing hotspot internet does not by itself establish a tailnet route for attached clients. For the companion design, first verify that the ESP32 can reach the companion's listener on that hotspot and that the companion can forward a real request while its screen is locked. Choose the native design if the board must work independently. A router left at home solves only the home side.
+
+## Bring up one text turn before adding voice
+
+1. **On the home computer**, verify generation using a model already installed locally. For example, choose the exact name from `ollama list`, then run the probe below. Use a non-sensitive test prompt. Record cold and warm time to first output so the firmware can distinguish model loading from a dead connection. [Ollama chat API](https://docs.ollama.com/api/chat)
+2. **On the home gateway**, keep the inference server bound to loopback. Expose a small application API for submitting and retrieving turns. Select the model on the server, cap input and output, and give the device access only to the gateway. One option is a loopback gateway on port 8787 fronted by Tailscale Serve over HTTPS. Inspect existing Serve configuration before changing it. Limit tailnet access to the intended gateway port and check the effective policy, including any existing broader grants. Test that an unrelated identity cannot use it. [Private HTTPS with Tailscale Serve](https://tailscale.com/docs/reference/tailscale-cli/serve) · [Tailscale grants](https://tailscale.com/docs/features/access-control/grants)
+3. **On the ESP32**, configure the gateway's tailnet hostname and connect using the chosen tailnet transport. Verify TLS with that hostname. Send a distinctive text prompt from the hotspot and correlate its turn ID on the home gateway with the answer on the display. A successful laptop test is a checkpoint along this path.
+
+Run this probe in Bash on the model host with `jq`, `curl` and `MODEL` set to the installed model name. The probe exits unsuccessfully on a truncated stream or a server error. The request stays on loopback.
+
+```bash
+set -o pipefail
+jq -nc --arg m "${MODEL:?Set MODEL to an installed local model name}" \
+  '{model:$m,stream:true,messages:[{role:"user",content:"Name one tree."}]}' |
+  curl --fail --silent --show-error --no-buffer --max-time 180 \
+    -H 'Content-Type: application/json' --data-binary @- \
+    http://127.0.0.1:11434/api/chat |
+  jq --unbuffered -nr 'foreach (inputs, null) as $row
+    (false;
+     if $row == null then
+       if . then . else error("incomplete stream") end
+     elif $row.error then error($row.error)
+     elif . then error("data after completion")
+     else ($row.done == true) end;
+     if $row == null then "[complete]" else ($row.message.content // "") end)'
+```
+
+A stream that ends without `[complete]` is incomplete even if the HTTP status was 200. Ollama emits newline-delimited JSON. Decode complete records across arbitrary network reads. A different runtime may use server-sent events and a different completion marker. Use the selected runtime's protocol at the gateway. [Ollama streaming format](https://docs.ollama.com/api/streaming)
+
+## Keep an accepted turn alive across a disconnect
+
+A minimal gateway contract is `PUT /turns/{id}` to submit and `GET /turns/{id}` to read state or the final answer. These are application endpoints you implement. Generate the ID before sending. Scope it to the device identity. A second submission with the same ID and payload returns the existing turn. Reject conflicting payloads for that ID. Retain the result for the reconnect window promised by the app. If a connection drops after submission, query that ID before creating another turn.
+
+Close upstream audio on silence and keep waiting for the accepted turn independently. For voice, run transcription and optional speech synthesis at home, and stream audio in bounded blocks. Distinguish connecting, accepted/waiting, answering, and interrupted on the device. Use separate timeouts for connection, first output and stalled output. For sensitive recordings, make retention and any offline queuing an explicit product choice.
+
+## Qualify away from home
+
+- **Cold model:** Send one turn from a cellular-backed hotspot with home Wi-Fi unavailable to the board. Record acceptance time, time to first visible output and completion. Check that touch remains responsive and the microphone closes on schedule.
+- **Lost reply:** Disconnect the hotspot after acceptance, reconnect, and retrieve the same turn. Count model invocations and presentations of the final answer. Both should be one for this test.
+- **Home host asleep or unavailable:** The board should show that it cannot reach the service and remain usable locally. After the host wakes, check recovery without re-enrolling the device.
+- **Slow path:** If relay support is promised, repeat over an observed relay path. Record throughput, audio underruns and the largest free internal heap block. Test an oversized or truncated response using a local fixture before using hardware.

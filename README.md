@@ -9,7 +9,7 @@ Agent skills for developing and testing ESP32 firmware, with board guides and re
 
 ## Cross-board networking
 
-[ESP32 Tailscale](skills/esp32-tailscale/SKILL.md) covers access through a subnet router, an application gateway, or a native client for a roaming board. Use it alongside the matching hardware skill.
+[ESP32 Tailscale](skills/esp32-tailscale/SKILL.md) covers access through a subnet router, an application gateway, or a native client for a roaming board. Use it alongside the matching hardware skill. For a handheld AI app, follow the [hotspot-to-home model walkthrough](skills/esp32-tailscale/references/home-inference.md).
 
 ## Install in your project
 
