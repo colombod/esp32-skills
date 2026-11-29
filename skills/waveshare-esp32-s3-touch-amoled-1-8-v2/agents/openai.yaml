@@ -1,0 +1,4 @@
+interface:
+  display_name: "Waveshare ESP32-S3 Touch AMOLED 1.8 V2"
+  short_description: "Design and verify firmware for the Waveshare AMOLED V2"
+  default_prompt: "Use $waveshare-esp32-s3-touch-amoled-1-8-v2 to plan my firmware, prove its resource bounds and identify the checks that need my board."
