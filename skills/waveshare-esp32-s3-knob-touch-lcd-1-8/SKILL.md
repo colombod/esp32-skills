@@ -1,14 +1,20 @@
 ---
 name: waveshare-esp32-s3-knob-touch-lcd-1-8
-description: Use when building or debugging firmware for the Waveshare ESP32-S3-Knob-Touch-LCD-1.8 round dial, choosing its ESP-IDF baseline, identifying its USB processor, or checking whether a graphics or interaction design fits this board.
+description: Use when developing for the Waveshare ESP32-S3-Knob-Touch-LCD-1.8, including ESP-IDF bring-up, round-screen input, identifying and pulsing a dial over USB, phone/browser setup, and reversible Wi-Fi OTA.
 ---
 
 # Waveshare ESP32-S3-Knob-Touch-LCD-1.8
 
-Start with the full model name, the firmware already on the unit and the outcome the user wants to measure. The 1.85-inch and AMOLED models have different peripherals. The S3 owns the display in the workflow below. [Exact-board wiki and resources](https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8)
+Match the model printed on the board. The dial-end USB-C orientation selects one of two processors. The 1.85-inch and AMOLED models use different hardware. Start with the user's feature and current firmware. Run the matching recipe on the host before asking for the board. Paths below are relative to this installed skill. [Waveshare board wiki](https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8)
 
-- **Starting firmware or changing a peripheral?** Use the vendor's matching ESP-IDF sample as the baseline for new native firmware. Preserve an existing qualified toolchain where it already drives this board. Record which demo, driver, configuration and partition table you actually built. [Board, toolchain and resource map](references/board.md)
-- **Two ports, reversed cable, black screen, first install or update?** Identify the physical USB connection and processor before entering the bootloader. Keep backups and identity records local. [Cable, recovery and update workflow](references/usb.md)
-- **Designing an interaction or algorithm?** Work out the flash, PSRAM and internal RAM costs separately. Use a small host model for bounded transitions, replay the same inputs through production code, then measure the remaining physical claims. [Host proofs, test fixtures and on-dial checks](references/verification.md)
+| Next task | First useful action |
+| --- | --- |
+| Start a new native application | Run `python3 scripts/start_project.py /path/to/new-app`. Build the output with ESP-IDF 5.3.2. It contains the actual Waveshare display/touch BSP, locked components and corrected 16 MiB defaults. Use the existing project's qualified framework when extending an app. [Build and pin map](references/board.md) |
+| Offer Wi-Fi updates and a way back | For a new project add `--with-ota`. For an existing native app use the [OTA component](assets/knob_ota). Integrate a verified feed, on-dial confirmation, boot health and previous-version handling. Run `python3 -m unittest discover -s scripts/tests` for the OTA writer and first-install kit. Exercise old and new save readers before admitting an update pair. [OTA implementation and acceptance](references/ota.md) |
+| Choose one of several ESPs or pulse the dial | Start with application identity. Offer a pulse on that selected session. For factory firmware use the cable observation, then an explicit processor probe. Run `node --test scripts/test_dial.mjs` for ambiguous replug and identity cases. [USB decision path](references/usb.md) |
+| Set up Wi-Fi from a phone and desktop | Generate with `--with-setup` or copy the [native dispatcher](assets/knob_setup). Use an expiring AP, two QR steps and one settings service for both transports. Copy the [HTTP/Web Serial adapter](assets/web-setup/dial.mjs). Wire both to the same read/write operations. [Protocol, UI and reconnection](references/setup.md) |
+| Debug a screen, gesture, animation or algorithm | Measure separate flash, PSRAM and DMA allocations. Replay the raw input and compile the production handler on the host. For bounded mathematical properties run the bundled Lean/C++ reference, then measure on the glass. [Verification](references/verification.md) |
 
-For example, a proposal for a full-screen animation needs a pixel budget, a measured transfer time and a cold-start observation. A captured frame can establish what the renderer drew. Use the physical glass to check orientation, first-light noise and readability, and a person's hand to confirm a motor pulse. Cite the source, build ID and test method alongside each result. A request to design or run host tests leaves the device available to its owner.
+To inspect a proven implementation and replay its original host regressions, run `python3 scripts/feature_lab.py FEATURE /path/to/reference` with `ota`, `setup`, `identify`, `input` or `all`. Requires Git, plus Node 22+ for browser tests and a C++17 compiler for native tests. The script checks out fixed public revisions in a separate directory and uses synthetic data. Its first run needs the network or `--source /path/to/local/clone`. Use it as a porting reference for your own app.
+
+When work resembles an earlier failure, consult the [field notes](references/field-notes.md). A useful new lesson includes a reproducible symptom, the change and the test that would have caught it. Keep build, host-fixture and physical results explicit.

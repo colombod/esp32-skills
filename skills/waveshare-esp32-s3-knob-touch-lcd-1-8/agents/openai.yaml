@@ -1,4 +1,4 @@
 interface:
   display_name: "Waveshare ESP32-S3-Knob-Touch-LCD-1.8"
-  short_description: "Build and test firmware for the 1.8-inch Waveshare knob"
-  default_prompt: "Use $waveshare-esp32-s3-knob-touch-lcd-1-8 to plan and verify firmware for my Waveshare dial."
+  short_description: "Build knob firmware with USB setup, OTA and rollback"
+  default_prompt: "Use $waveshare-esp32-s3-knob-touch-lcd-1-8 to start a native dial project, wire up setup and OTA, and test target selection before connecting hardware."

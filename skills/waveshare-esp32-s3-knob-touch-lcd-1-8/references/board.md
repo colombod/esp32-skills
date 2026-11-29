@@ -15,12 +15,18 @@ Pin numbers are S3 GPIOs. Use the component datasheets for electrical limits and
 
 ## Pick a build baseline
 
-For a new native project, start with ESP-IDF, its CMake/Ninja build, `esp_lcd` and the board's LVGL port. The vendor ZIP's `ESP-IDF/08_LVGL_Test/` has an ESP-IDF 5.3.2-generated sdkconfig, LVGL 8.4.0 and an unpinned `esp_lcd_sh8601` dependency. Pin the resolved component versions and record the tuple you validated. Its defaults select **8 MB of flash**. Read the actual flash size and review the partition CSV before shipping a 16 MiB layout. In an activated compatible IDF environment, run these in a working copy of that example. [Espressif setup for ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/index.html)
+For a new native project, start with ESP-IDF, its CMake/Ninja build, `esp_lcd` and the board's LVGL port. The vendor ZIP's `ESP-IDF/08_LVGL_Test/` has an ESP-IDF 5.3.2-generated sdkconfig, LVGL 8.4.0 and an unpinned `esp_lcd_sh8601` dependency. Pin the resolved component versions and record the tuple you validated. The saved sdkconfig selects 16 MB, but sdkconfig.defaults selects **8 MB**. Regenerating the config from defaults can silently change the layout. The starter aligns both. Read the actual flash size and review the partition CSV before shipping a 16 MiB layout. In an activated compatible IDF environment, run these in a working copy of that example. [Espressif setup for ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/index.html)
 
 ```sh
 idf.py build
 idf.py size
 idf.py partition-table
+```
+
+The bundled `scripts/start_project.py NEW_DIRECTORY` fetches the exact vendor archive (or accepts `--archive local.zip`), checks its digest and extracts only the native display/touch example. It preserves the panel commands, locks the driver and LVGL dependencies, and refuses an existing directory. Edit the screen at `lv_demo_widgets()` in `main/main.c`. For a host without IDF, build the output from inside its directory using Espressif's checked multi-architecture image:
+
+```sh
+docker run --rm -v "$PWD:/project" -w /project espressif/idf:v5.3.2@sha256:5b8f58d9d9caa45b689a31a0b6a0cc53b84594e0ba5fdd8d28eeef7d6123242a idf.py build
 ```
 
 Use the smaller sibling examples for ADC (01), microSD (02), motor (03), encoder (04), Wi-Fi access point/station (05/06) or audio (07) to isolate one subsystem. Fingerprint this reviewed demo ZIP with SHA-256 `11e382444fe93470fbe463829c1e0ebad5bdb5115fd2d72f6159cd7700015030`; the schematic ZIP was `baa5ac1bf75fbbd86a8135b123ff498bd7db4a5c68184481db6b82cadbaca0e5`. Inspect changes if Waveshare replaces either archive.

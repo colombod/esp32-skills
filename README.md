@@ -21,7 +21,14 @@ npx skills add colombod/esp32-skills --skill waveshare-esp32-s3-touch-amoled-1-8
 
 To see the available devices before installing one, run `npx skills add colombod/esp32-skills --list`. For CLI prerequisites and agent options, see the [skills CLI](https://github.com/vercel-labs/skills).
 
-Try asking “Use the Waveshare knob skill to check whether my animation fits in memory, identify the correct USB connection, and plan the first on-device test.” The included example runs on your computer without a dial.
+## What you can reuse on the 1.8-inch knob
+
+- **A native starting project.** Generate the manufacturer's display/touch sample with its panel commands intact, reproducible driver versions and matching 16 MiB settings. [Build recipe](skills/waveshare-esp32-s3-knob-touch-lcd-1-8/references/board.md)
+- **Opt-in OTA with a return path.** Add a native component for verified HTTPS streaming, two app slots and a saved previous-image identity. Use the first-install and rollback checks before enabling an update in your product. [OTA guide](skills/waveshare-esp32-s3-knob-touch-lcd-1-8/references/ota.md)
+- **Find and configure the right dial.** Reuse the browser adapter for HTTP or Web Serial, unit identification and a haptic “Pulse this dial” action. Follow the two-QR phone flow, USB-C orientation check and saved-network lifecycle. [Setup](skills/waveshare-esp32-s3-knob-touch-lcd-1-8/references/setup.md) · [USB and haptics](skills/waveshare-esp32-s3-knob-touch-lcd-1-8/references/usb.md)
+- **Regression tests you can run without a board.** Replay mixed USB devices and settings changes, missed acknowledgements, a candidate writing saved data before rollback, and timing-sensitive touch input. [Session lessons and their regression checks](skills/waveshare-esp32-s3-knob-touch-lcd-1-8/references/field-notes.md)
+
+Try asking “Start an ESP-IDF app for my knob with two OTA slots. Show me where to connect my own update feed and test how the browser identifies a second dial before we plug anything in.”
 
 For the AMOLED V2, try “Use $waveshare-esp32-s3-touch-amoled-1-8-v2 to budget my audio queue and display buffers before coding, then show me how to check touch latency during Wi-Fi reconnect.” For a failed update, ask it to compare a captured public flash frame with the expected bytes before another hardware attempt.
 
