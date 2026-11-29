@@ -1,11 +1,13 @@
 ---
 name: esp32-tailscale
-description: Design and verify Tailscale connectivity for ESP32 projects. Use when a device needs to reach a private service, be reachable from a tailnet, or roam with its own identity. Covers routing, native ESP-IDF clients, provisioning and on-device qualification.
+description: Design and verify Tailscale connectivity for ESP32 projects. Use when a device needs to reach a home-hosted AI model or private service, be reachable from a tailnet, or roam with its own identity. Covers routing, native ESP-IDF clients, provisioning and on-device qualification.
 ---
 
 # Tailscale for ESP32 projects
 
 Start with one acceptance sentence naming the initiator, the destination, the network each is on, and the application operation that must succeed. For example, “On a phone hotspot, the recorder uploads a clip to its private transcription service, then receives the result after the screen sleeps.” This choice determines where Tailscale runs.
+
+For an AI app that travels, follow the [home-hosted inference walkthrough](references/home-inference.md). It covers a phone hotspot, a private home model endpoint, streaming, and recovering a turn if the connection drops.
 
 | Deployment | Path to implement | First end-to-end check |
 | --- | --- | --- |
