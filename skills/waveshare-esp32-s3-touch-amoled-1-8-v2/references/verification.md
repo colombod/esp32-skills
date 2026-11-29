@@ -4,6 +4,8 @@ Write down a falsifiable requirement, its units and the workload. For example, â
 
 ## Run a small worked proof
 
+Start a new model with the decision the firmware must make. For example, for motion input use events for read failure, repeated timestamp and fresh sample. Specify that a duplicate cannot count toward a quiet window and that a release can be emitted only from the moving state. Try a trace that repeats the final sample many times. Specify when a prolonged sensor outage resets the detector as a separate transition. These are candidate properties for a gesture implementation. The executable proof below covers queue admission.
+
 From the skill folder, run the following with Python 3, a C11 compiler and Lean 4. The example was checked with Lean 4.19.0 and 4.24.0 and has no Lake or mathlib dependencies. Set `LEAN` or `CC` to select a toolchain.
 
 ```sh
