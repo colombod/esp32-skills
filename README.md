@@ -1,15 +1,19 @@
 # ESP32 skills
 
-Board-specific agent skills for developing and testing ESP32 firmware. Match the full model printed on your board before using its pin map, display driver or USB instructions.
+Agent skills for developing and testing ESP32 firmware, with board guides and reusable networking workflows. Match the full model printed on your board before using its pin map, display driver or USB instructions.
 
 | Device | Skill | Hardware documentation |
 | --- | --- | --- |
 | Waveshare ESP32-S3-Knob-Touch-LCD-1.8 | [Bring-up, round-screen graphics, USB identification and verification](skills/waveshare-esp32-s3-knob-touch-lcd-1-8/SKILL.md) | [Waveshare board wiki](https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8) |
 | Waveshare ESP32-S3-Touch-AMOLED-1.8 V2 | [Voice streaming, BOOT/PWR, phone and USB settings, verified firmware updates and Lean bounds](skills/waveshare-esp32-s3-touch-amoled-1-8-v2/SKILL.md) | [Waveshare board wiki](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8) |
 
+## Cross-board networking
+
+[ESP32 Tailscale](skills/esp32-tailscale/SKILL.md) covers access through a subnet router, an application gateway, or a native client for a roaming board. Use it alongside the matching hardware skill.
+
 ## Install in your project
 
-From your firmware project, run the command for your board. The CLI lets you choose your coding agent.
+From your firmware project, run the command for the skill you need. The CLI lets you choose your coding agent.
 
 ```sh
 # Knob Touch LCD
@@ -17,6 +21,9 @@ npx skills add colombod/esp32-skills --skill waveshare-esp32-s3-knob-touch-lcd-1
 
 # Touch AMOLED V2
 npx skills add colombod/esp32-skills --skill waveshare-esp32-s3-touch-amoled-1-8-v2
+
+# Tailscale networking across boards
+npx skills add colombod/esp32-skills --skill esp32-tailscale
 ```
 
 To see the available devices before installing one, run `npx skills add colombod/esp32-skills --list`. For CLI prerequisites and agent options, see the [skills CLI](https://github.com/vercel-labs/skills).

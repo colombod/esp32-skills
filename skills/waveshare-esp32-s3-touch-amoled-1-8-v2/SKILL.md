@@ -18,4 +18,6 @@ Start with the user-visible result. For “keep touch responsive while audio str
 | Buffering, timing policy, UI state or memory fit | [Model before coding](references/verification.md) | An executable Lean invariant, implementation agreement and a budget split by memory capability |
 | Browser backup, blank screen after reset, several USB devices or preserving settings | [USB diagnosis and release](references/usb.md) | Identify the correct board, locate the first failing boundary, and verify the installed result |
 
+For private networking or a roaming device, use the [ESP32 Tailscale companion skill](https://github.com/colombod/esp32-skills/tree/main/skills/esp32-tailscale). Use the audio and display checks above when measuring reconnects under load.
+
 Run the included audio-buffer example on the host with `python3 scripts/check_audio_budget.py` from this skill directory. It needs Lean 4 and a C11 compiler, and never opens USB. Adapt its inputs and production function to the proposed feature. When a new result changes a design decision, record the board revision, build, host or browser, workload and measured outcome so the next agent can reproduce it.

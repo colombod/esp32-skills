@@ -1,0 +1,4 @@
+interface:
+  display_name: "ESP32 Tailscale Networking"
+  short_description: "Design and verify ESP32 access to a tailnet"
+  default_prompt: "Use $esp32-tailscale to choose a network design for my ESP32 and verify the application reaches its intended peer."
