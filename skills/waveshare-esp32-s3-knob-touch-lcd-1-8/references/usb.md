@@ -3,7 +3,9 @@
 ## Select the physical board
 
 1. Use a data-capable USB cable. Keep the dial powered during identification. The two orientations at the **dial end** route to different processors. Both can power the display. A generic serial label, an illuminated screen or the USB VID/PID identifies neither the physical unit nor its firmware.
-2. Inventory ports, unplug just the intended dial at the computer, record the disappearance, and reconnect to that same socket with the dial-end orientation unchanged. Other devices should stay present. A reconnected port can receive a different path or Web Serial object. If multiple devices changed, repeat the observation. On a stock Mac, run the first command before and after unplugging. The second command gives descriptors on systems with Python 3 and pySerial installed (on Windows use the Python launcher available on your machine). Both enumerate ports without opening them.
+2. Inventory ports and compare their USB serial numbers or physical locations with a previously identified dial. If a reset would disrupt either board, start with passive host enumeration. Unplugging a USB-powered dial cuts its power. When the dial has independent power or the owner can interrupt it, unplug only its computer end, record the disappearance, then reconnect to the same socket without changing the dial-end orientation. The other ports must stay identifiable. For example, `A+B → B → B+C` makes C the returning candidate. With `A+B → B → C+D`, keep both ports closed until physical location or another observation resolves the ambiguity.
+
+   On a stock Mac, the first command lists port paths. The second gives descriptors on systems with Python 3 and pySerial installed (on Windows use the Python launcher available on your machine). Both enumerate ports without opening them.
 
    ```sh
    ls /dev/cu.*

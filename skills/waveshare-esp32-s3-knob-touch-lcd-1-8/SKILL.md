@@ -1,6 +1,6 @@
 ---
 name: waveshare-esp32-s3-knob-touch-lcd-1-8
-description: Bring up, design for, and debug the Waveshare ESP32-S3-Knob-Touch-LCD-1.8 round dial. Use for this exact dual-processor model, including USB orientation, firmware toolchain choice, constrained graphics and host-to-hardware verification.
+description: Use when building or debugging firmware for the Waveshare ESP32-S3-Knob-Touch-LCD-1.8 round dial, choosing its ESP-IDF baseline, identifying its USB processor, or checking whether a graphics or interaction design fits this board.
 ---
 
 # Waveshare ESP32-S3-Knob-Touch-LCD-1.8
