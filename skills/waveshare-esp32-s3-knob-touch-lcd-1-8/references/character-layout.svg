@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="442" viewBox="0 0 792 442" role="img" aria-labelledby="title desc">
+  <title id="title">Character picker and landing screen composition</title>
+  <desc id="desc">Original schematic with fictional content, not a device capture. Both round screens center a portrait with the name curved above and classes below. The landing screen adds level, proficiency, two side shortcuts and cache status.</desc>
+  <defs>
+    <radialGradient id="background"><stop stop-color="#244a50"/><stop offset="1" stop-color="#101b29"/></radialGradient>
+    <path id="status" d="M22 180 A158 158 0 0 1 338 180"/>
+    <path id="level" d="M49 180 A131 131 0 0 1 311 180"/>
+    <path id="name" d="M87 180 A93 93 0 0 1 273 180"/>
+    <path id="classes" d="M74 180 A106 106 0 0 0 286 180"/>
+    <path id="cache" d="M50 180 A130 130 0 0 0 310 180"/>
+    <path id="action" d="M22 180 A158 158 0 0 0 338 180"/>
+    <g id="face">
+      <circle cx="180" cy="180" r="179" fill="url(#background)" stroke="#6d6651"/>
+      <circle cx="180" cy="180" r="67" fill="#143941" stroke="#d5ba82" stroke-width="2"/>
+      <path d="M144 207 L164 173 L179 188 L198 155 L219 207 Z" fill="#87b5b1"/>
+      <circle cx="159" cy="155" r="8" fill="#d5ba82"/>
+      <text fill="#f5eddf" font-size="36"><textPath href="#name" startOffset="50%" text-anchor="middle">Mira</textPath></text>
+      <text fill="#e8cd98" font-size="20"><textPath href="#classes" startOffset="50%" text-anchor="middle">Wizard 4 / Fighter 2</textPath></text>
+    </g>
+  </defs>
+  <rect width="792" height="442" rx="12" fill="#080f19"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <g fill="#f5eddf" font-size="18" text-anchor="middle"><text x="198" y="28">Character picker</text><text x="594" y="28">Character landing screen</text></g>
+    <g transform="translate(18 48)">
+      <use href="#face"/>
+      <text fill="#f5eddf" font-size="14"><textPath href="#status" startOffset="50%" text-anchor="middle">Table Wi-Fi · 1/2 · USB</textPath></text>
+      <text fill="#a7ddd2" font-size="14"><textPath href="#action" startOffset="50%" text-anchor="middle">Phone setup</textPath></text>
+    </g>
+    <g transform="translate(414 48)">
+      <use href="#face"/>
+      <text fill="#f5eddf" font-size="14"><textPath href="#status" startOffset="50%" text-anchor="middle">Table Wi-Fi · USB</textPath></text>
+      <text fill="#e8cd98" font-size="14"><textPath href="#level" startOffset="50%" text-anchor="middle">Level 6 · Proficiency +3</textPath></text>
+      <text fill="#a7ddd2" font-size="14"><textPath href="#cache" startOffset="50%" text-anchor="middle">Sheet cached</textPath></text>
+      <text fill="#f5eddf" font-size="14"><textPath href="#action" startOffset="50%" text-anchor="middle">Refresh sheet</textPath></text>
+      <g fill="#17232d"><circle cx="55" cy="173" r="31"/><circle cx="305" cy="173" r="31"/><rect x="142" y="195" width="76" height="44" rx="22"/></g>
+      <g fill="#f5eddf" font-size="14" text-anchor="middle"><text x="55" y="178">Checks</text><text x="305" y="178">Saves</text><text x="180" y="222">Dice</text></g>
+    </g>
+    <text x="396" y="430" fill="#aab8c9" font-size="12" text-anchor="middle">Composition schematic · fictional character · native 360 × 360 faces</text>
+  </g>
+</svg>

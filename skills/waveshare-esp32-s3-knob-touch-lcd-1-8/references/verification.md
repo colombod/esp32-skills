@@ -4,7 +4,7 @@
 
 For RGB565, a 360 × 360 face costs **259,200 bytes decoded**. Two 360 × 24 transfer strips cost **34,560 bytes together**. In one working design the face lived in PSRAM and the transfer strips in internal DMA-capable RAM. Account separately for flash-compressed art, decoded images, strips, stacks, network/TLS buffers and decoder workspace. The nominal chip SRAM figure is never the available application heap. Inspect the largest contiguous allocation as well as free bytes. [ESP-IDF heap capabilities](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/mem_alloc.html)
 
-Render at native resolution inside the circle. Size and hit-test rim controls by angle and radius, inset them enough to touch, and check actual glyph widths for long names. Keep key numbers horizontal. Indexed sprites, a shared palette and a bounded dirty rectangle can give several objects motion without several full framebuffers. Gate the panel/backlight until the first complete transfer. Inspect power-on with a camera or a person's eyes to catch light or noise before firmware initialization.
+Render at native resolution inside the circle. For a picker or landing screen, start with the [portrait-led composition and curved text fitting](round-layout.md). Size and hit-test rim controls by angle and radius, inset them enough to touch, and check actual glyph widths for long names. Keep key numbers horizontal. Indexed sprites, a shared palette and a bounded dirty rectangle can give several objects motion without several full framebuffers. Gate the panel/backlight until the first complete transfer. Inspect power-on with a camera or a person's eyes to catch light or noise before firmware initialization.
 
 ## Run an executable specification
 
