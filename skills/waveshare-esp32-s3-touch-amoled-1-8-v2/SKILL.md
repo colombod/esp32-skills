@@ -21,6 +21,7 @@ For a new V2, run the [vendor quickstart and brightness-slider check](references
 | --- | --- | --- |
 | Display, peripheral bring-up or Wi-Fi | [Board and bring-up](references/board.md) | A revision-matched baseline and the smallest physical observation that answers the question |
 | White bands during redraws or a dark AMOLED after flashing | [Transfer failures under load](references/display-motion.md#display-transfers-under-radio-load) or [dark screen after flashing](references/display-motion.md#dark-screen-after-a-flash) | Check the largest DMA allocation for banding. For a dark screen, isolate cable, monitor and reset transitions |
+| Taps and swipes conflict across menus | [Touch navigation recipe](references/touch-navigation.md) | Map parent and sibling paths; separate touch navigation from IMU motion and explicit actions |
 | Touch works but a shake or tilt does nothing | [QMI8658 sample freshness](references/display-motion.md#motion-samples-and-gestures) | See the sample timestamp advance, then check a sideways shake and a single release |
 | AI voice streaming, silence, delayed replies or network stalls | [Streaming audio](references/voice.md) | Separate capture, transmission and playback, then measure latency and memory at peak load |
 | Assigning BOOT/PWR shortcuts or reporting power | [Button and power behavior](references/buttons.md) | Preserve hardware recovery and prevent accidental actions during startup or a save |

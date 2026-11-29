@@ -51,7 +51,7 @@ The class baseline allows about 159° of text. This is how the longer build gets
 
 On the picker, top and bottom actions each own a 90° sector with radii 132–180. The central selection disk has radius 116, leaving a gap before the rim targets. A player can tap the sector rather than aiming at a letter. Only the actionable status and bottom captions own those rim sectors.
 
-On the active sheet, the two side landmarks and labeled Dice control have their own hit regions. Do not carry the picker's central selection action into this screen. Keep the portrait and name available for swiping, and check that the rendered control and hit region agree. A detail screen's return control is a separate rounded arc: radius 136, 44 px thick, with its outer edge 22 px inside the glass. Its right-swipe alternative reaches the same parent.
+On the active sheet, the two side landmarks and labeled Dice control have their own hit regions. Do not carry the picker's central selection action into this screen. Keep the portrait and name available for swiping, and check that the rendered control and hit region agree. A detail screen's return control is a separate rounded arc: radius 136, 44 px thick, with its outer edge 22 px inside the glass. Use the product’s shared back gesture for this same parent. In the upward-dismissal pattern, swipe up or tap the arc.
 
 Touch selects an explicit destination; the ring browses candidates or landmark pairs in these screens. No encoder push-button is assumed. Keep ring-driven browsing separate from the spin-to-roll behavior on an armed roll screen.
 
