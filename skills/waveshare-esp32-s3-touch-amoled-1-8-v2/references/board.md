@@ -13,3 +13,13 @@ Start with the manufacturer's V2 demo for the peripheral under investigation. Pr
 | QMI8658 IMU, PCF85063 RTC and TF slot | Budget their bus, storage or interrupt work only if the feature uses them. The RTC backup pad serves a different purpose from the main battery connector. | Start each peripheral with its matching vendor example before combining it with rendering or audio. |
 
 For streaming audio, budget the producer and consumer independently and measure with the display and Wi-Fi active. [Streaming audio](voice.md)
+
+## Known-good display and touch baseline
+
+On one V2, Waveshare's unmodified `examples/esp-idf/00_bsp_quickstart` at commit `01fd320` passed with ESP-IDF 5.5.5 and Waveshare BSP 2.0.3. Open the example directory in an activated ESP-IDF PowerShell. Keep its target, PSRAM settings and partition table. [Pinned quickstart source](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/tree/01fd3200370a4417b257e8a4c185a04ef931342a/examples/esp-idf/00_bsp_quickstart)
+
+1. Run `idf.py --version` and `idf.py build`.
+2. Run `Get-PnpDevice -PresentOnly -Class Ports` and identify the physical board. When replacing firmware you need to recover, follow the [backup and identity checks](usb.md) first.
+3. Close serial monitors. Run `idf.py -p COMx flash`, replacing `COMx` with the identified port. Check that esptool verifies each written image and completes its reset.
+
+Leave the serial monitor closed for the first visual check. On the **ESP32-S3 AMOLED BSP** dashboard, drag the brightness slider and check that the displayed percentage and actual panel luminance both change. Both were observed on the tested unit. Its boot log identified the touch driver as `Touch CST816S 0x15 found`, the compatible driver path for the fitted CST820. For [bands during redraws](display-motion.md#display-transfers-under-radio-load) or a [dark screen after flashing](display-motion.md#dark-screen-after-a-flash), follow the corresponding field check.

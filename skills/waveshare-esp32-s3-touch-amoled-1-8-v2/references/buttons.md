@@ -12,4 +12,12 @@ BOOT is the ESP32-S3 GPIO0 strap. Holding it low at reset selects the downloader
 
 For either software restart or shutdown, take an exclusive activity claim at confirmation. Admit it only after audio has drained and queued network or storage work has finished. Hold the claim through the action so a new save cannot start between the idle check and reset. Release it if the action fails and the app continues. Exercise both orderings in a host test.
 
+For PWR event handling on the tested AXP2101, short and long events use bits 3 and 2 at enable register `0x41` and status register `0x49`. Preserve other enables, clear stale key events at startup, and acknowledge handled bits by writing ones. When both events are pending, resolve their precedence before dispatch so only one action runs. The tested short-restart/long-shutdown mapping gave long press precedence and requested shutdown by setting bit 0 at `0x10` with a read-modify-write. Verify restart, sustained off and subsequent PWR startup on USB and battery separately. All three transitions were observed on each supply with a cell attached.
+
 A serial backup can leave the board in the downloader after an interrupted read. Release BOOT, follow the board's normal reset procedure and wait for a fresh app-ready indication before diagnosing touch or Wi-Fi. After an interrupted write, first establish which regions changed using the verified backup. Long-pressing PWR during a flash write can interrupt power.
+
+## Battery percentage while USB is connected
+
+On the tested V2 the AXP2101 answered at I²C address `0x34` with chip ID `0x4a`. Use the BSP's existing I²C bus. Read register `0x00` once and decode **VBUS good** (bit 5) and **battery present** (bit 3) independently. When bit 3 is set, read percentage register `0xa4` even if bit 5 is also set. Accept 0 through 100, including a real 0%. Use an unavailable value for an absent cell, a failed gauge read or an out-of-range percentage. A successful VBUS reading still supports a USB indicator if the gauge read fails. Charger activity requires its own status. [AXP2101 register reference](https://files.waveshare.com/wiki/common/X-power-AXP2101_SWcharge_V1.0.pdf)
+
+With a compatible cell attached, check that USB status and battery percentage can appear together. Unplug USB and verify that VBUS status clears, the percentage remains available and the application keeps running. This sequence passed on the tested V2.

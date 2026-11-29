@@ -1,4 +1,4 @@
 interface:
   display_name: "Waveshare ESP32-S3 Touch AMOLED 1.8 V2"
-  short_description: "Build and test voice, setup and updates on the AMOLED V2"
-  default_prompt: "Use $waveshare-esp32-s3-touch-amoled-1-8-v2 to design the requested board feature, test its failure paths on the host and identify what to measure on hardware."
+  short_description: "Research, model, bring up and troubleshoot the AMOLED V2"
+  default_prompt: "Use $waveshare-esp32-s3-touch-amoled-1-8-v2 to check revision-matched sources, model the firmware decision in Lean where useful, test the implementation on the host and verify the remaining claim on the board."
