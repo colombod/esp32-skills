@@ -7,6 +7,10 @@ Agent skills for developing and testing ESP32 firmware, with board guides and re
 | Waveshare ESP32-S3-Knob-Touch-LCD-1.8 | [Bring-up, round-screen graphics, USB identification and verification](skills/waveshare-esp32-s3-knob-touch-lcd-1-8/SKILL.md) | [Waveshare board wiki](https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8) |
 | Waveshare ESP32-S3-Touch-AMOLED-1.8 V2 | [Voice streaming, BOOT/PWR, phone and USB settings, verified firmware updates and Lean bounds](skills/waveshare-esp32-s3-touch-amoled-1-8-v2/SKILL.md) | [Waveshare board wiki](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8) |
 
+## Cross-board design verification
+
+[Embedded design proofs](skills/embedded-design-proofs/SKILL.md) walks from an acceptance trace to a Lean theorem, a host replay and a physical test. Start with its runnable power-loss example before designing a durable selection or retry protocol.
+
 ## Display care
 
 Use [AMOLED screen care](skills/amoled-screen-care/SKILL.md) for emissive displays. It covers fixed HUD elements, visibly awake idle scenes and safe wake. Its frame checker locates pixels that stay bright throughout an animation. For the round Waveshare knob, start with [IPS retention and backlight control](skills/waveshare-esp32-s3-knob-touch-lcd-1-8/references/power.md#protect-a-static-round-screen).

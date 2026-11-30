@@ -1,6 +1,6 @@
 ---
 name: waveshare-esp32-s3-knob-touch-lcd-1-8
-description: Use when developing for the Waveshare ESP32-S3-Knob-Touch-LCD-1.8, including ESP-IDF bring-up, round-screen layout and curved typography, touch and ring input, battery estimation, LCD image retention and idle backlight dimming, USB identification, phone/browser setup, and reversible Wi-Fi OTA.
+description: Use when developing for the Waveshare ESP32-S3-Knob-Touch-LCD-1.8, including ESP-IDF bring-up, round-screen layout and curved typography, touch and ring input, multi-dial BLE group design, battery estimation, LCD image retention and idle backlight dimming, USB identification, phone/browser setup, and reversible Wi-Fi OTA.
 ---
 
 # Waveshare ESP32-S3-Knob-Touch-LCD-1.8
@@ -17,6 +17,7 @@ Match the model printed on the board. The dial-end USB-C orientation selects one
 | Show battery level, charger status or save display power | Read the [power and backlight recipe](references/power.md). Distinguish USB supply from battery samples, preserve a labeled last estimate through reconnect, and verify the backlight duty and wake gesture on the dial. |
 | Reduce image retention or keep an idle dial visibly awake | Follow the [IPS screen-care recipe](references/power.md#protect-a-static-round-screen). Cover the fixed artwork, dim the backlight and consume the wake gesture. |
 | Plan touchscreen navigation, gestures or menu dismissal | Use the [touch navigation recipe](references/touch-navigation.md). Map every parent and sibling, classify one contact once, and test a swipe that begins on a control. |
+| Design discovery, saved groups or addressed actions between dials | Use the [multi-dial simulation recipe](references/grouped-dials.md). Start with two nearby groups sharing a member, then reproduce discovery and reconnect on the S3. |
 | Debug a screen, gesture, animation or algorithm | Measure separate flash, PSRAM and DMA allocations. Replay the raw input and compile the production handler on the host. For bounded mathematical properties run the bundled Lean/C++ reference, then measure on the glass. [Verification](references/verification.md) |
 
 To inspect a proven implementation and replay its original host regressions, run `python3 scripts/feature_lab.py FEATURE /path/to/reference` with `ota`, `setup`, `identify`, `input` or `all`. Requires Git, plus Node 22+ for browser tests and a C++17 compiler for native tests. The script checks out fixed public revisions in a separate directory and uses synthetic data. Its first run needs the network or `--source /path/to/local/clone`. Use it as a porting reference for your own app.
