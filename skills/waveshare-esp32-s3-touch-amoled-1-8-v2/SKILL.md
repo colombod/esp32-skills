@@ -1,6 +1,6 @@
 ---
 name: waveshare-esp32-s3-touch-amoled-1-8-v2
-description: Design, bring up and debug firmware for the Waveshare ESP32-S3-Touch-AMOLED-1.8 V2 (CO5300 and CST820). Use for display and touch bring-up, AMOLED image retention and idle screen care, QMI8658 gestures, USB and battery telemetry, streaming voice and bounded buffers, BOOT/PWR input, phone or Web Serial provisioning, backup-first web installers, firmware updates and Lean resource proofs on this board.
+description: Design, bring up and debug firmware for the Waveshare ESP32-S3-Touch-AMOLED-1.8 V2 (CO5300 and CST820). Use for display and touch bring-up, AMOLED idle screen care, QMI8658 motion troubleshooting and RAM diagnostics, USB and battery telemetry, streaming voice, BOOT/PWR input, provisioning, firmware updates and Lean resource proofs.
 ---
 
 # Waveshare ESP32-S3 Touch AMOLED 1.8 V2
@@ -23,7 +23,7 @@ For a new V2, run the [vendor quickstart and brightness-slider check](references
 | Persistent status graphics, burn-in risk or a visibly awake idle screen | [AMOLED idle and wake checks](references/display-motion.md#protect-the-amoled-during-idle) | Verify the CO5300 brightness path, coverage of persistent UI and the first wake input |
 | White bands during redraws or a dark AMOLED after flashing | [Transfer failures under load](references/display-motion.md#display-transfers-under-radio-load) or [dark screen after flashing](references/display-motion.md#dark-screen-after-a-flash) | Check the largest DMA allocation for banding. For a dark screen, isolate cable, monitor and reset transitions |
 | Taps and swipes conflict across menus | [Touch navigation recipe](references/touch-navigation.md) | Map parent and sibling paths; separate touch navigation from IMU motion and explicit actions |
-| Touch works but a shake or tilt does nothing | [QMI8658 sample freshness](references/display-motion.md#motion-samples-and-gestures) | See the sample timestamp advance, then check a sideways shake and a single release |
+| Motion input is stuck or a replacement board needs checking before a wipe | [QMI8658 troubleshooting and RAM probe](references/imu-diagnostics.md) | Check timestamps, raw axes and self-test, then verify the existing app boots |
 | AI voice streaming, silence, delayed replies or network stalls | [Streaming audio](references/voice.md) | Separate capture, transmission and playback, then measure latency and memory at peak load |
 | Assigning BOOT/PWR shortcuts or reporting power | [Button and power behavior](references/buttons.md) | Preserve hardware recovery and prevent accidental actions during startup or a save |
 | Building a web installer, updating a configured device, or designing phone and USB settings | [Installer and configuration design](references/setup.md) | A tested update path and one settings contract for both surfaces |

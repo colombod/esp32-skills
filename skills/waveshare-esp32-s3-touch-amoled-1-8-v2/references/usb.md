@@ -1,5 +1,7 @@
 # Diagnose USB at the first failing boundary
 
+For sensor checks on a configured replacement V2, the [RAM probe](imu-diagnostics.md#test-a-replacement-from-ram) can exercise the accelerometer before any flash write.
+
 **Identify the board.** Multiple ESP32-S3 units can have the same USB vendor/product ID. Match the setup name or hardware MAC to the intended physical device. On older firmware with no identity command, unplug just that unit, observe its disappearance, reconnect to the same socket and require a unique returning port. Check the ROM identity again before updating. Port numbers and a previous browser permission alone do not identify the board.
 
 **Preserve recovery.** For an authorized update of an already configured board, inspect the real layout, image, security mode and flash size. For a 16 MiB unencrypted layout, check that both the running image and partition table are among those the updater can preserve. Write a new private backup, compare its contents with a checksum calculated by the chip and reopen the file to verify its SHA-256. Raw flash contains credentials. Keep images and logs containing secrets out of Git and browser telemetry. Separately qualify a factory install or an encrypted board.

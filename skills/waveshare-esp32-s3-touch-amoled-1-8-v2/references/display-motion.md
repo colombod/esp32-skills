@@ -28,6 +28,8 @@ If the app boots but the panel stays dark from cold start, inspect reset routing
 
 If touch works but motion input appears dead, slowly tilt the board while logging the three acceleration components, data-ready state and **three-byte sample timestamp**. On the tested V2, I²C reads succeeded while the reported magnitude stayed at 10.07 m/s² with zero vector change during movement.
 
+If the timestamp advances while an axis stays at its digital limit, or if you need to qualify another board before wiping it, follow the [QMI8658 troubleshooting and RAM probe](imu-diagnostics.md).
+
 1. Use the display BSP's I²C bus. The sensor answered at `0x6b` on this unit. After an MCU restart the IMU can remain powered in its previous mode.
 2. The working initialization soft-reset the QMI8658 by writing `0xb0` to register `0x60`, waited 100 ms and set `CTRL1=0x40` for auto-increment with its low-byte-first reader. With the sensor idle, it selected ±8 g and 62.5 Hz, then enabled acceleration and converted readings to m/s². [QMI8658C datasheet](https://files.waveshare.com/wiki/common/QMI8658C_datasheet_rev_0.9.pdf)
 3. Poll data-ready and the timestamp starting at `QMI8658_TIMESTAMP_L`. Advance gesture state only when data is ready, the timestamp has changed and the acceleration read succeeds. Keep bus I/O outside the LVGL lock. Repeat after a warm restart. Confirm advancing timestamps, a changing vector during tilt, and a recognized physical gesture.
