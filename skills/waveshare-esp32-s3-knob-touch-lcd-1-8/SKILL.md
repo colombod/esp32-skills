@@ -1,6 +1,6 @@
 ---
 name: waveshare-esp32-s3-knob-touch-lcd-1-8
-description: Use when developing for the Waveshare ESP32-S3-Knob-Touch-LCD-1.8, including ESP-IDF bring-up, round-screen layout and curved typography, touch and ring input, battery estimation and idle backlight dimming, USB identification, phone/browser setup, and reversible Wi-Fi OTA.
+description: Use when developing for the Waveshare ESP32-S3-Knob-Touch-LCD-1.8, including ESP-IDF bring-up, round-screen layout and curved typography, touch and ring input, battery estimation, LCD image retention and idle backlight dimming, USB identification, phone/browser setup, and reversible Wi-Fi OTA.
 ---
 
 # Waveshare ESP32-S3-Knob-Touch-LCD-1.8
@@ -15,6 +15,7 @@ Match the model printed on the board. The dial-end USB-C orientation selects one
 | Choose one of several ESPs or pulse the dial | Start with application identity. Offer a pulse on that selected session. For factory firmware use the cable observation, then an explicit processor probe. Run `node --test scripts/test_dial.mjs` for ambiguous replug and identity cases. [USB decision path](references/usb.md) |
 | Set up Wi-Fi from a phone and desktop | Generate with `--with-setup` or copy the [native dispatcher](assets/knob_setup). Use an expiring AP, two QR steps and one settings service for both transports. Copy the [HTTP/Web Serial adapter](assets/web-setup/dial.mjs). Wire both to the same read/write operations. [Protocol, UI and reconnection](references/setup.md) |
 | Show battery level, charger status or save display power | Read the [power and backlight recipe](references/power.md). Distinguish USB supply from battery samples, preserve a labeled last estimate through reconnect, and verify the backlight duty and wake gesture on the dial. |
+| Reduce image retention or keep an idle dial visibly awake | Follow the [IPS screen-care recipe](references/power.md#protect-a-static-round-screen). Cover the fixed artwork, dim the backlight and consume the wake gesture. |
 | Plan touchscreen navigation, gestures or menu dismissal | Use the [touch navigation recipe](references/touch-navigation.md). Map every parent and sibling, classify one contact once, and test a swipe that begins on a control. |
 | Debug a screen, gesture, animation or algorithm | Measure separate flash, PSRAM and DMA allocations. Replay the raw input and compile the production handler on the host. For bounded mathematical properties run the bundled Lean/C++ reference, then measure on the glass. [Verification](references/verification.md) |
 

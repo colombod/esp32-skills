@@ -1,0 +1,4 @@
+interface:
+  display_name: "AMOLED Screen Care"
+  short_description: "Design and test idle displays for OLED pixel wear"
+  default_prompt: "Use $amoled-screen-care to check my embedded idle screen for persistent bright pixels and plan a safe wake test."

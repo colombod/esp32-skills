@@ -1,6 +1,6 @@
 ---
 name: waveshare-esp32-s3-touch-amoled-1-8-v2
-description: Design, bring up and debug firmware for the Waveshare ESP32-S3-Touch-AMOLED-1.8 V2 (CO5300 and CST820). Use for display and touch bring-up, QMI8658 gestures, USB and battery telemetry, streaming voice and bounded buffers, BOOT/PWR input, phone or Web Serial provisioning, backup-first web installers, firmware updates and Lean resource proofs on this board.
+description: Design, bring up and debug firmware for the Waveshare ESP32-S3-Touch-AMOLED-1.8 V2 (CO5300 and CST820). Use for display and touch bring-up, AMOLED image retention and idle screen care, QMI8658 gestures, USB and battery telemetry, streaming voice and bounded buffers, BOOT/PWR input, phone or Web Serial provisioning, backup-first web installers, firmware updates and Lean resource proofs on this board.
 ---
 
 # Waveshare ESP32-S3 Touch AMOLED 1.8 V2
@@ -20,6 +20,7 @@ For a new V2, run the [vendor quickstart and brightness-slider check](references
 | Working on | Open first | Result to obtain |
 | --- | --- | --- |
 | Display, peripheral bring-up or Wi-Fi | [Board and bring-up](references/board.md) | A revision-matched baseline and the smallest physical observation that answers the question |
+| Persistent status graphics, burn-in risk or a visibly awake idle screen | [AMOLED idle and wake checks](references/display-motion.md#protect-the-amoled-during-idle) | Verify the CO5300 brightness path, coverage of persistent UI and the first wake input |
 | White bands during redraws or a dark AMOLED after flashing | [Transfer failures under load](references/display-motion.md#display-transfers-under-radio-load) or [dark screen after flashing](references/display-motion.md#dark-screen-after-a-flash) | Check the largest DMA allocation for banding. For a dark screen, isolate cable, monitor and reset transitions |
 | Taps and swipes conflict across menus | [Touch navigation recipe](references/touch-navigation.md) | Map parent and sibling paths; separate touch navigation from IMU motion and explicit actions |
 | Touch works but a shake or tilt does nothing | [QMI8658 sample freshness](references/display-motion.md#motion-samples-and-gestures) | See the sample timestamp advance, then check a sideways shake and a single release |

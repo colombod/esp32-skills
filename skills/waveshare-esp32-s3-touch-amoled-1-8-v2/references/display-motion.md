@@ -10,6 +10,14 @@ At the native portrait width of 368 pixels, a 100-row RGB565 transfer can requir
 
 Measure `heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA)` with the display and radio active. After the first scan, this build logged 63,955 bytes of free internal heap and a largest DMA-capable block of 31,744 bytes. Subsequent scans completed without the transfer errors, and the operator confirmed a clear screen. These figures describe that workload. For a different application, repeat the measurement at peak load and select the ESP32-S3 documentation for the installed IDF version. [ESP-IDF 5.5.5 capability allocator](https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32s3/api-reference/system/mem_alloc.html)
 
+## Protect the AMOLED during idle
+
+Confirm V2 on the rear label, then use the working BSP's CO5300 brightness path. Follow the [brightness-slider baseline](board.md#known-good-display-and-touch-baseline) and record the resolved BSP revision. GPIO47 backlight PWM belongs to the separate round IPS knob. This V2 has a 368 × 448 emissive display and uses capacitive touch and BOOT/PWR buttons. [Waveshare revision and panel specifications](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8)
+
+For an always-visible idle state, cover header, footer, icons and background with black and move a small dim cue across different panel locations. Preserve the user's active brightness. Let one ordinary touch restore the current page and consume that contact through release. Preserve the hardware power-button and boot-strap behaviors. Run the animation with the radio and any streaming audio active, then check idle readability and supply current on the actual board. The existing physical slider observation demonstrates brightness control only. The round LCD's flare, PWM readings and host timing do not qualify the AMOLED.
+
+The [standalone AMOLED screen-care skill](https://github.com/colombod/esp32-skills/tree/main/skills/amoled-screen-care) includes an RGB24 loop checker for fixed bright content. Use this board's rectangular dimensions and the final composited output.
+
 ## Dark screen after a flash
 
 After the flash tool finishes and verifies the writes, leave USB connected and the serial monitor closed. Observe the display. With a working battery attached, unplug USB and observe again **before pressing PWR**. Reconnect USB with the monitor still closed and test a visible control. On one V2 the image returned at unplug and remained visible after reconnect. The cause of that transition is unresolved. For a running-state capture on Windows, set DTR and RTS false before opening the port, read for a bounded interval and close it. Record any change at open or close. An intentional RTS pulse starts a separate boot test. [USB boot and recovery checks](usb.md)
