@@ -1,0 +1,4 @@
+interface:
+  display_name: "Waveshare ESP32-S3-Touch-LCD-1.85B"
+  short_description: "Build and test the round LCD badge and dual microphones"
+  default_prompt: "Use $waveshare-esp32-s3-touch-lcd-1-85b to prepare the touch demo and check the badge’s display, audio and battery gauge."

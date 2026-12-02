@@ -1,0 +1,4 @@
+interface:
+  display_name: "Waveshare ESP32-P4-Knob-Touch-AMOLED-1.75"
+  short_description: "Bring up the P4 AMOLED knob, USB and radio coprocessor"
+  default_prompt: "Use $waveshare-esp32-p4-knob-touch-amoled-1-75 to build the display and touch demo and show how to verify knob input on the device."
