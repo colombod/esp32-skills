@@ -6,6 +6,8 @@ Agent skills for developing and testing ESP32 firmware, with board guides and re
 | --- | --- | --- |
 | Waveshare ESP32-S3-Knob-Touch-LCD-1.8 | [Bring-up, round-screen graphics, USB identification and verification](skills/waveshare-esp32-s3-knob-touch-lcd-1-8/SKILL.md) | [Waveshare board wiki](https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8) |
 | Waveshare ESP32-S3-Touch-AMOLED-1.8 V2 | [Voice streaming, BOOT/PWR, phone and USB settings, verified firmware updates and Lean bounds](skills/waveshare-esp32-s3-touch-amoled-1-8-v2/SKILL.md) | [Waveshare board wiki](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8) |
+| Waveshare ESP32-S3-Touch-LCD-1.85B | [Round LCD badge, touch, dual microphones and battery gauge](skills/waveshare-esp32-s3-touch-lcd-1-85b/SKILL.md) | [Waveshare board guide](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.85B) |
+| Waveshare ESP32-P4-Knob-Touch-AMOLED-1.75 (1.75X family) | [AMOLED knob, direction switches, haptics, USB and wireless coprocessor](skills/waveshare-esp32-p4-knob-touch-amoled-1-75/SKILL.md) | [Waveshare family guide](https://docs.waveshare.com/ESP32-P4-Knob-Touch-AMOLED-1.75X) |
 
 ## Cross-board design verification
 
@@ -29,6 +31,12 @@ npx skills add colombod/esp32-skills --skill waveshare-esp32-s3-knob-touch-lcd-1
 
 # Touch AMOLED V2
 npx skills add colombod/esp32-skills --skill waveshare-esp32-s3-touch-amoled-1-8-v2
+
+# 1.85B touch LCD badge
+npx skills add colombod/esp32-skills --skill waveshare-esp32-s3-touch-lcd-1-85b
+
+# P4 knob with 1.75-inch AMOLED
+npx skills add colombod/esp32-skills --skill waveshare-esp32-p4-knob-touch-amoled-1-75
 
 # OLED / AMOLED screen care across boards
 npx skills add colombod/esp32-skills --skill amoled-screen-care
