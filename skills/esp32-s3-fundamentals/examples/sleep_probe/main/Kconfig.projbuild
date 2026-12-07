@@ -1,0 +1,8 @@
+menu "ESP32-S3 fundamentals probe"
+    config FUNDAMENTALS_SLEEP_TRIAL
+        bool "Run one timer light-sleep and deep-sleep cycle on power-up"
+        default n
+        help
+            Leave disabled to report chip and heap information only.
+            After a deep-sleep wake the probe reports the result and stays awake.
+endmenu

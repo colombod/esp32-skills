@@ -1,0 +1,4 @@
+interface:
+  display_name: "ESP32-S3 Fundamentals"
+  short_description: "Use ESP32-S3 cores, peripherals, sleep modes and OTA"
+  default_prompt: "Use $esp32-s3-fundamentals to choose a power mode for my ESP32-S3 board and show me how to verify wake and current draw."

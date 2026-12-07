@@ -7,6 +7,8 @@ description: Build and debug firmware for the Waveshare ESP32-S3-Touch-LCD-1.85B
 
 Look for the **1.85B** label before choosing the pin map. This badge pairs a 360 × 360 QSPI LCD with capacitive touch, a separate backlight and two microphones. Waveshare also sells a Touch-LCD-1.85, a 1.85C and a 1.8-inch rotary knob with their own board definitions. [Waveshare hardware guide](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.85B)
 
+For ESP32-S3 core count, sleep and wake sources, memory or HTTPS OTA, use the [ESP32-S3 fundamentals skill](https://github.com/colombod/esp32-skills/tree/main/skills/esp32-s3-fundamentals).
+
 | Task | First action |
 | --- | --- |
 | Start a native badge app | From this skill directory run `python3 scripts/start_project.py /path/to/new-badge`. Build the generated project with ESP-IDF 5.5.4. Replace the widgets in `main/main.cpp` while retaining the BSP's panel identification and first-frame sequence. [Setup](references/setup.md) |

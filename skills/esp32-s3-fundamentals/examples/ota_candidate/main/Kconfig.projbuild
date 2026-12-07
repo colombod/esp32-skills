@@ -1,0 +1,5 @@
+menu "ESP32-S3 OTA candidate"
+    config OTA_DEMO_FAIL_HEALTH_CHECK
+        bool "Reject the pending image to exercise rollback"
+        default n
+endmenu
