@@ -7,6 +7,8 @@ description: Use when developing for the Waveshare ESP32-S3-Knob-Touch-LCD-1.8, 
 
 Match the model printed on the board. The dial-end USB-C orientation selects one of two processors. The 1.85-inch and AMOLED models use different hardware. Start with the user's feature and current firmware. Run the matching recipe on the host before asking for the board. Paths below are relative to this installed skill. [Waveshare board wiki](https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8)
 
+For ESP32-S3 core count, sleep and wake sources, memory or HTTPS OTA, use the [ESP32-S3 fundamentals skill](https://github.com/colombod/esp32-skills/tree/main/skills/esp32-s3-fundamentals).
+
 | Next task | First useful action |
 | --- | --- |
 | Start a new native application | Run `python3 scripts/start_project.py /path/to/new-app`. Build the output with ESP-IDF 5.3.2. It contains the actual Waveshare display/touch BSP, locked components and corrected 16 MiB defaults. Use the existing project's qualified framework when extending an app. [Build and pin map](references/board.md) |

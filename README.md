@@ -9,6 +9,10 @@ Agent skills for developing and testing ESP32 firmware, with board guides and re
 | Waveshare ESP32-S3-Touch-LCD-1.85B | [Round LCD badge, touch, dual microphones and battery gauge](skills/waveshare-esp32-s3-touch-lcd-1-85b/SKILL.md) | [Waveshare board guide](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.85B) |
 | Waveshare ESP32-P4-Knob-Touch-AMOLED-1.75 (1.75X family) | [AMOLED knob, direction switches, haptics, USB and wireless coprocessor](skills/waveshare-esp32-p4-knob-touch-amoled-1-75/SKILL.md) | [Waveshare family guide](https://docs.waveshare.com/ESP32-P4-Knob-Touch-AMOLED-1.75X) |
 
+## ESP32-S3 fundamentals
+
+Use [ESP32-S3 fundamentals](skills/esp32-s3-fundamentals/SKILL.md) with any of the three S3 board guides for dual-core scheduling, memory, peripherals and battery-powered firmware. Follow the [timer-wake probe](skills/esp32-s3-fundamentals/references/verification.md) to check deep sleep or the [HTTPS OTA walkthrough](skills/esp32-s3-fundamentals/references/ota.md) for a first USB install, over-the-air update and rollback on ESP-IDF 5.4.5.
+
 ## Cross-board design verification
 
 [Embedded design proofs](skills/embedded-design-proofs/SKILL.md) walks from an acceptance trace to a Lean theorem, a host replay and a physical test. Start with its runnable power-loss example before designing a durable selection or retry protocol.
@@ -26,6 +30,9 @@ Use [AMOLED screen care](skills/amoled-screen-care/SKILL.md) for emissive displa
 From your firmware project, run the command for the skill you need. The CLI lets you choose your coding agent.
 
 ```sh
+# ESP32-S3 chip features, power and OTA
+npx skills add colombod/esp32-skills --skill esp32-s3-fundamentals
+
 # Knob Touch LCD
 npx skills add colombod/esp32-skills --skill waveshare-esp32-s3-knob-touch-lcd-1-8
 

@@ -7,6 +7,8 @@ description: Design, bring up and debug firmware for the Waveshare ESP32-S3-Touc
 
 Identify the revision from the rear label or a known working BSP before selecting drivers. V2 uses **CO5300 display and CST820 touch**. The V1 uses SH8601 and FT3168. The knob LCD is another board. The vendor page covers multiple revisions, so use its version notes and matching examples together. [Waveshare board wiki](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8)
 
+For ESP32-S3 core count, sleep and wake sources, memory or HTTPS OTA, use the [ESP32-S3 fundamentals skill](https://github.com/colombod/esp32-skills/tree/main/skills/esp32-s3-fundamentals).
+
 ## Before writing firmware or running a board experiment
 
 1. **Look up the hardware and software actually in use.** Record the board revision, `idf.py --version`, resolved component versions in `dependencies.lock` and relevant active `sdkconfig` settings. Fetch the current vendor revision notes and follow Resources to the schematic or chip datasheet for the question. For driver behavior, open the matching example and inspect the installed implementation in `managed_components/`. Search the exact register, Kconfig symbol or error text. Open upstream release notes or issues when the implementation and documentation disagree. Record the source URL and version or commit beside the finding. [Waveshare resources](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8/Resources-And-Documents) · [Vendor ESP-IDF examples](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8/ESP-IDF)
