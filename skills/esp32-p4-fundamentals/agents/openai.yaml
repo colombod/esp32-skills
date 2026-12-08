@@ -1,0 +1,4 @@
+interface:
+  display_name: "ESP32-P4 Fundamentals"
+  short_description: "Use P4 cores, multimedia, sleep modes and HTTPS OTA"
+  default_prompt: "Use $esp32-p4-fundamentals to choose wake sources for my P4 board and plan an HTTPS firmware update with rollback."

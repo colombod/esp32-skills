@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+set(SUPPORTED_TARGETS esp32p4)
+set(COMPONENTS main)
+set(PROJECT_VER "2.0.0")
+set(SDKCONFIG_DEFAULTS "${CMAKE_CURRENT_LIST_DIR}/../sdkconfig.ota")
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(p4_ota_candidate)
