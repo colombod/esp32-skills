@@ -1,0 +1,14 @@
+menu "P4 knob OTA lab"
+    config P4_OTA_SSID
+        string "Development Wi-Fi SSID"
+        default ""
+    config P4_OTA_PASSWORD
+        string "Development Wi-Fi password"
+        default ""
+    config P4_OTA_URL
+        string "HTTPS URL of the P4 app binary"
+        default ""
+    config P4_OTA_NTP_HOST
+        string "NTP server reachable from the development network"
+        default "pool.ntp.org"
+endmenu

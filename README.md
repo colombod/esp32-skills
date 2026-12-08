@@ -13,6 +13,10 @@ Agent skills for developing and testing ESP32 firmware, with board guides and re
 
 Use [ESP32-S3 fundamentals](skills/esp32-s3-fundamentals/SKILL.md) with any of the three S3 board guides for dual-core scheduling, memory, peripherals and battery-powered firmware. Follow the [timer-wake probe](skills/esp32-s3-fundamentals/references/verification.md) to check deep sleep or the [HTTPS OTA walkthrough](skills/esp32-s3-fundamentals/references/ota.md) for a first USB install, over-the-air update and rollback on ESP-IDF 5.4.5.
 
+## ESP32-P4 fundamentals
+
+Use [ESP32-P4 fundamentals](skills/esp32-p4-fundamentals/SKILL.md) for HP and LP cores, memory and DMA, multimedia peripherals and power management. The [wake-input guide](skills/esp32-p4-fundamentals/references/sleep-and-power.md) traces the knob's ring, touch and RTC signals. The [HTTPS OTA walkthrough](skills/esp32-p4-fundamentals/references/ota.md) builds a P4 updater that uses the knob's SDIO radio and a candidate that can exercise rollback on ESP-IDF 6.1.
+
 ## Cross-board design verification
 
 [Embedded design proofs](skills/embedded-design-proofs/SKILL.md) walks from an acceptance trace to a Lean theorem, a host replay and a physical test. Start with its runnable power-loss example before designing a durable selection or retry protocol.
@@ -32,6 +36,9 @@ From your firmware project, run the command for the skill you need. The CLI lets
 ```sh
 # ESP32-S3 chip features, power and OTA
 npx skills add colombod/esp32-skills --skill esp32-s3-fundamentals
+
+# ESP32-P4 chip features, power and OTA
+npx skills add colombod/esp32-skills --skill esp32-p4-fundamentals
 
 # Knob Touch LCD
 npx skills add colombod/esp32-skills --skill waveshare-esp32-s3-knob-touch-lcd-1-8

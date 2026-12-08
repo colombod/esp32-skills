@@ -7,6 +7,8 @@ description: Build and debug firmware for the Waveshare ESP32-P4-Knob-Touch-AMOL
 
 Waveshare's **1.75X** documentation covers silver **S** and black **B** models, each also sold as **-EN** without the installed battery. All use the `esp32p4` application target. The 466 × 466 AMOLED and touch controller are attached to the P4. A second ESP32 supplies the radio. [Waveshare family and variants](https://docs.waveshare.com/ESP32-P4-Knob-Touch-AMOLED-1.75X)
 
+For P4 core scheduling, sleep and wake sources, DMA memory or an HTTPS firmware update through this knob's SDIO companion, use the [ESP32-P4 fundamentals skill](https://github.com/colombod/esp32-skills/tree/main/skills/esp32-p4-fundamentals).
+
 | Task | First action |
 | --- | --- |
 | Start a native knob UI | From this skill directory run `python3 scripts/start_project.py /path/to/new-knob`. Build inside `new-knob/11_display_touch` with ESP-IDF 6.1. The adjacent `common` directory supplies the board configuration and must travel with the example. [Setup](references/setup.md) |
