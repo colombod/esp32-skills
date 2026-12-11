@@ -60,3 +60,23 @@ For a blank screen, determine whether the S3 is still in ROM, the firmware is bo
 - For OTA rollback, check the installed bootloader supports rollback and both firmware versions can read shared state. Offer an opt-in update and a visible previous-version action. Mark the pending image valid only after its defined first-boot checks succeed. Firmware rollback changes the app slot. A full flash restore also rewinds user data to the backup date. [ESP-IDF OTA states and rollback](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/ota.html)
 - Start with saved synthetic profiles, settings and artwork. On an authorized unit, record the baseline, install from the real feed, verify release/build/active slot, reopen both stored records, reconnect known Wi-Fi, return to the previous firmware and repeat. Compare logical NVS records and file contents. Raw NVS and boot-selection sectors can change legitimately.
 - Before distribution, exercise wrong-target selection, an incomplete download, integrity failure and a failed first boot. Use a browser serial/ROM fixture before hardware. For a “latest” web installer, test a page left open across a new release and confirm zero flash writes until the fresh offer and artifacts agree. A hardware run through the actual update path earns the hardware claim.
+
+## A cold boot during data restoration
+
+A browser that refrains from restarting after an error cannot prevent the owner
+from power-cycling the dial. In a physical trial, normal startup changed partly
+restored settings into a third state, different from both the interrupted bytes
+and the original export. For a multi-step restore that needs protection, use a
+persistent recovery guard verified before the first data mutation. Check it
+before NVS initialization, filesystem mounting or other startup writes, and
+clear it only after complete destination readbacks match the authenticated
+export. Verify a disjoint guard location against the exact bootloader and
+partition map; never copy another application's flash offset blindly.
+
+Exercise cuts while arming the guard, during files and settings writes, and
+while clearing it. A paused multipart write after an acknowledged chunk makes
+the middle case repeatable using the physical power switch. Compare complete
+partition digests before recovery, then recover from a fresh installer session
+and verify the full result. Distinguish that controlled interruption from a
+failure inside a flash programming pulse, and a direct ROM/library recovery
+from the actual player-facing browser route.

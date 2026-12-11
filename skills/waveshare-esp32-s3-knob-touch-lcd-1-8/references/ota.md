@@ -25,6 +25,15 @@ The generated app is the vendor display demo with the component available to cal
 
 ## Earn an OTA offer for one pair of releases
 
+Start the download from the actual source firmware with the saved network and
+party state the product promises to preserve. A destination fix cannot repair
+the source updater before that fix downloads. In one trial, private-party
+reconnection pulled the old updater away from internet Wi-Fi; temporarily
+suspending party records allowed a bench update but did not qualify the normal
+player route. Record such interventions explicitly and qualify the supported
+route separately. When USB and Wi-Fi distribute one product release, verify
+that both serve the same application bytes even though their packaging differs.
+
 | Exercise | Required observation |
 | --- | --- |
 | Old code saves A → candidate reads A, saves B → old code restores and edits B → restart | Both readers preserve meaningful state across real writes. Use two independent records to reveal accidental global state. The reference host test once found a restored count of 3 when only 1 remained. |
