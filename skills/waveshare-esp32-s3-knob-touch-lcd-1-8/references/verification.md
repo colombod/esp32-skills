@@ -29,3 +29,8 @@ In your own firmware, compile the **actual production function** in the host har
 | Does it survive offline use and configuration? | Cold boot without the AP or SD card. Reintroduce a known 2.4 GHz network and verify reconnection. Test clashing saved SSIDs/weak signals, Wi-Fi disabled, dropped transfers, safe retries and interrupted saves. A phone AP with two QR steps can use its local page directly. Test captive-portal behavior on a real phone. Test browser setup over the serial transport independently. |
 
 A useful result names the board, build ID and condition, gives one measurable observation, and states the open question. For example, “The host and Lean agree on all 360 visible row positions. The transfer-strip allocation succeeds on cold boot. Peak internal RAM during TLS is still unmeasured.”
+
+For delayed replies, reconnect panics or an interrupted multi-dial bench, use
+the [reconnect qualification recipe](reconnect-qualification.md). It separates
+request lifetime from interface teardown and covers boot continuity, console
+framing, diagnostic capture and coordinated restoration.
